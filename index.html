@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Sapporo Price Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --color-surface: #ffffff;
+        --color-primary: #002d62;
+        --color-accent: #b9a9ff;
+        --color-text: #10243b;
+        --color-muted: #e8edf5;
+      }
+
+      body {
+        background: radial-gradient(circle at top, #eff4ff 0%, #ffffff 52%);
+        color: var(--color-text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .surface {
+        background: var(--color-surface);
+        box-shadow: 0 20px 60px rgba(16, 36, 59, 0.08);
+      }
+
+      .accent-ring {
+        box-shadow: 0 0 0 1px rgba(185, 169, 255, 0.18);
+      }
+
+      .input-focus:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(185, 169, 255, 0.18);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen px-4 py-10 sm:px-6 md:px-10 lg:py-14">
+    <div class="mx-auto max-w-6xl">
+      <header class="mb-12 text-center">
+        <p class="mb-4 inline-flex rounded-full bg-[#E8EDF5] px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-[#002d62]">
+          Modern Sapporo
+        </p>
+        <h1 class="text-3xl font-semibold tracking-tight text-[#10243b] sm:text-4xl">
+          Simple JPY to TWD price calculator
+        </h1>
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-8 text-[#47536c] sm:text-lg">
+          Estimate the final Taiwan Dollar price with shipping, exchange rate, and profit margin in one clean calculator.
+        </p>
+      </header>
+
+      <main class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+        <section class="surface rounded-[32px] p-8 sm:p-10">
+          <div class="mb-8 flex items-center justify-between gap-4 rounded-3xl bg-[#f3f5fb] p-5">
+            <div>
+              <p class="text-xs uppercase tracking-[0.24em] text-[#002d62]/80">Your next product</p>
+              <h2 class="mt-2 text-2xl font-semibold text-[#10243b]">Cost breakdown</h2>
+            </div>
+            <div class="rounded-3xl bg-[#b9a9ff]/15 px-4 py-2 text-sm font-semibold text-[#002d62]">
+              Modern palette
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-[#10243b]">Item price (JPY)</span>
+              <input id="itemPrice" type="number" min="0" step="1" value="1000" class="input-focus w-full rounded-3xl border border-[#d7dde9] bg-[#f8f9fd] px-4 py-4 text-base text-[#10243b] transition focus:border-[#b9a9ff]" />
+            </label>
+
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-[#10243b]">Shipping fee (JPY)</span>
+              <input id="shippingFee" type="number" min="0" step="1" value="850" class="input-focus w-full rounded-3xl border border-[#d7dde9] bg-[#f8f9fd] px-4 py-4 text-base text-[#10243b] transition focus:border-[#b9a9ff]" />
+            </label>
+
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-[#10243b]">Exchange rate (TWD per JPY)</span>
+              <input id="exchangeRate" type="number" min="0" step="0.001" value="0.21" class="input-focus w-full rounded-3xl border border-[#d7dde9] bg-[#f8f9fd] px-4 py-4 text-base text-[#10243b] transition focus:border-[#b9a9ff]" />
+            </label>
+
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-[#10243b]">Profit margin (%)</span>
+              <input id="profitMargin" type="number" min="0" step="0.1" value="15" class="input-focus w-full rounded-3xl border border-[#d7dde9] bg-[#f8f9fd] px-4 py-4 text-base text-[#10243b] transition focus:border-[#b9a9ff]" />
+            </label>
+
+            <div class="rounded-[28px] border border-[#e1e7f4] bg-[#f9faff] px-6 py-6 text-[#10243b]">
+              <p class="text-sm uppercase tracking-[0.24em] text-[#002d62]/70">Final price estimate</p>
+              <p id="resultText" class="mt-3 text-4xl font-semibold leading-tight text-[#10243b]">TWD 0</p>
+            </div>
+
+            <button id="calculateBtn" class="inline-flex w-full items-center justify-center rounded-3xl bg-[#002d62] px-5 py-4 text-base font-semibold text-white transition hover:bg-[#1f467d]">Calculate price</button>
+          </div>
+        </section>
+
+        <aside class="space-y-6 rounded-[32px] bg-[#f3f5fb] p-8 sm:p-10">
+          <div class="rounded-[28px] bg-white p-6 shadow-sm">
+            <h3 class="text-xl font-semibold text-[#10243b]">Why this calculator?</h3>
+            <p class="mt-4 text-base leading-7 text-[#47536c]">
+              Designed for modern ecommerce pricing, this tool quickly shows the final TWD result using a transparent formula and a polished UI.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-3xl bg-[#ffffff] p-5 shadow-sm">
+              <p class="text-sm font-semibold text-[#002d62]">Responsive layout</p>
+              <p class="mt-2 text-sm text-[#47536c]">Works nicely on mobile, tablet, and desktop screens.</p>
+            </div>
+            <div class="rounded-3xl bg-[#ffffff] p-5 shadow-sm">
+              <p class="text-sm font-semibold text-[#002d62]">Clean branding</p>
+              <p class="mt-2 text-sm text-[#47536c]">Snow White, Deep Sea Blue, and Lavender give a calm premium feel.</p>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-[#d7dde9] bg-[#eef2ff] p-6">
+            <p class="text-sm uppercase tracking-[0.24em] text-[#2a3a5a]/80">Trust highlights</p>
+            <ul class="mt-4 space-y-3 text-sm text-[#47536c]">
+              <li>• Instant calculation without page reload.</li>
+              <li>• Editable values for realistic pricing.</li>
+              <li>• Friendly design for decision-ready pricing.</li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <section class="surface rounded-[32px] p-8 sm:p-10 mt-8">
+        <div class="mb-8 flex flex-col gap-4 rounded-3xl bg-[#f3f5fb] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.24em] text-[#002d62]/80">Marketing Content Generator</p>
+            <h2 class="mt-2 text-2xl font-semibold text-[#10243b]">Generate Traditional Chinese marketing copy</h2>
+          </div>
+          <div class="rounded-3xl bg-[#b9a9ff]/15 px-4 py-2 text-sm font-semibold text-[#002d62]">
+            Auto marketing posts
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
+          <div class="space-y-6 rounded-[28px] border border-[#e1e7f4] bg-[#f9f9ff] p-6">
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-[#10243b]">Product Name</span>
+              <input id="productName" type="text" placeholder="例如：北海道牛奶餅乾" class="input-focus w-full rounded-3xl border border-[#d7dde9] bg-white px-4 py-4 text-base text-[#10243b] transition focus:border-[#b9a9ff]" />
+            </label>
+
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-[#10243b]">Product Category</span>
+              <select id="productCategory" class="input-focus w-full rounded-3xl border border-[#d7dde9] bg-white px-4 py-4 text-base text-[#10243b] transition focus:border-[#b9a9ff]">
+                <option value="Baking">Baking</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Limited Edition">Limited Edition</option>
+              </select>
+            </label>
+
+            <button id="generateBtn" class="inline-flex w-full items-center justify-center rounded-3xl bg-[#002d62] px-5 py-4 text-base font-semibold text-white transition hover:bg-[#1f467d]">Generate Posts</button>
+          </div>
+
+          <div class="space-y-6">
+            <div class="rounded-[28px] border border-[#e1e7f4] bg-[#ffffff] p-6">
+              <p class="text-sm uppercase tracking-[0.24em] text-[#002d62]/70">Threads / IG</p>
+              <p id="threadsCopy" class="mt-3 min-h-[120px] whitespace-pre-line text-sm leading-7 text-[#47536c]"></p>
+            </div>
+            <div class="rounded-[28px] border border-[#e1e7f4] bg-[#ffffff] p-6">
+              <p class="text-sm uppercase tracking-[0.24em] text-[#002d62]/70">FB Group</p>
+              <p id="fbCopy" class="mt-3 min-h-[120px] whitespace-pre-line text-sm leading-7 text-[#47536c]"></p>
+            </div>
+            <div class="rounded-[28px] border border-[#e1e7f4] bg-[#ffffff] p-6">
+              <p class="text-sm uppercase tracking-[0.24em] text-[#002d62]/70">Ad Copy</p>
+              <p id="adCopy" class="mt-3 min-h-[120px] whitespace-pre-line text-sm leading-7 text-[#47536c]"></p>
+            </div>
+            <button id="copyPostsBtn" class="inline-flex w-full items-center justify-center rounded-3xl bg-[#b9a9ff] px-5 py-4 text-base font-semibold text-[#002d62] transition hover:bg-[#9a86ff]">Copy to Clipboard</button>
+            <p id="copyStatus" class="text-sm text-[#47536c]"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface rounded-[32px] p-8 sm:p-10 mt-8">
+        <div class="mb-8 flex flex-col gap-4 rounded-3xl bg-[#eef2ff] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.24em] text-[#002d62]/80">Service Flow</p>
+            <h2 class="mt-2 text-2xl font-semibold text-[#10243b]">How the service works</h2>
+          </div>
+          <div class="rounded-3xl bg-[#b9a9ff]/15 px-4 py-2 text-sm font-semibold text-[#002d62]">
+            Clear, trusted process
+          </div>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-2">
+          <div class="space-y-4">
+            <div class="flex gap-4 rounded-3xl border border-[#d7dde9] bg-white p-5">
+              <div class="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#e8f0ff] text-[#002d62]">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m3-1.5V7.5a2.25 2.25 0 00-2.25-2.25H9.75A2.25 2.25 0 007.5 7.5v9a2.25 2.25 0 002.25 2.25h5.25"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-[#10243b]">1. Request Quote</p>
+                <p class="text-sm text-[#47536c]">提供商品資訊，我們快速估價。</p>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-3xl border border-[#d7dde9] bg-white p-5">
+              <div class="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#ede7ff] text-[#002d62]">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 1.343-3 3v4a3 3 0 006 0v-4c0-1.657-1.343-3-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-[#10243b]">2. Payment</p>
+                <p class="text-sm text-[#47536c]">選擇付款方式完成訂單。</p>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-3xl border border-[#d7dde9] bg-white p-5">
+              <div class="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#f6f0ff] text-[#002d62]">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l7.5-7.5 7.5 7.5m0 0l-7.5 7.5-7.5-7.5"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-[#10243b]">3. Purchase in Japan</p>
+                <p class="text-sm text-[#47536c]">我們在日本原廠採購並確認品質。</p>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-3xl border border-[#d7dde9] bg-white p-5">
+              <div class="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#e9f7ff] text-[#002d62]">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18m-2 0l-3 4m3-4l-3-4"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-[#10243b]">4. International Shipping</p>
+                <p class="text-sm text-[#47536c]">安全運送至台灣，快速到貨。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6 rounded-3xl border border-[#d7dde9] bg-[#ffffff] p-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.24em] text-[#002d62]/80">Payment Methods</p>
+              <h3 class="mt-3 text-xl font-semibold text-[#10243b]">Supported payment options</h3>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-3xl border border-[#e8eef7] bg-[#f9f9ff] p-4 text-sm font-semibold text-[#10243b]">銀行轉帳</div>
+              <div class="rounded-3xl border border-[#e8eef7] bg-[#f9f9ff] p-4 text-sm font-semibold text-[#10243b]">LINE Pay</div>
+              <div class="rounded-3xl border border-[#e8eef7] bg-[#f9f9ff] p-4 text-sm font-semibold text-[#10243b]">信用卡</div>
+              <div class="rounded-3xl border border-[#e8eef7] bg-[#f9f9ff] p-4 text-sm font-semibold text-[#10243b]">國際支付</div>
+            </div>
+            <div class="rounded-[28px] bg-[#eef2ff] p-6 text-[#47536c]">
+              <p class="font-semibold text-[#10243b]">Need help ordering?</p>
+              <p class="mt-2 text-sm leading-7">點擊下方聯絡按鈕，我們會協助您完成報價與下單流程。</p>
+            </div>
+            <a href="https://example.com/contact" target="_blank" rel="noreferrer" class="inline-flex w-full items-center justify-center rounded-3xl bg-[#002d62] px-5 py-4 text-base font-semibold text-white transition hover:bg-[#1f467d]">Contact for Order</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const itemPrice = document.getElementById('itemPrice');
+      const shippingFee = document.getElementById('shippingFee');
+      const exchangeRate = document.getElementById('exchangeRate');
+      const profitMargin = document.getElementById('profitMargin');
+      const resultText = document.getElementById('resultText');
+      const calculateBtn = document.getElementById('calculateBtn');
+      const productName = document.getElementById('productName');
+      const productCategory = document.getElementById('productCategory');
+      const generateBtn = document.getElementById('generateBtn');
+      const threadsCopy = document.getElementById('threadsCopy');
+      const fbCopy = document.getElementById('fbCopy');
+      const adCopy = document.getElementById('adCopy');
+      const copyPostsBtn = document.getElementById('copyPostsBtn');
+      const copyStatus = document.getElementById('copyStatus');
+
+      function formatCurrency(value) {
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'TWD',
+          maximumFractionDigits: 2,
+        }).format(value);
+      }
+
+      function calculatePrice() {
+        const item = Number(itemPrice.value) || 0;
+        const shipping = Number(shippingFee.value) || 0;
+        const rate = Number(exchangeRate.value) || 0;
+        const margin = Number(profitMargin.value) || 0;
+        const total = (item + shipping) * rate * (1 + margin / 100);
+        resultText.textContent = total > 0 ? formatCurrency(total) : 'TWD 0.00';
+      }
+
+      [itemPrice, shippingFee, exchangeRate, profitMargin].forEach((input) => {
+        input.addEventListener('input', calculatePrice);
+      });
+
+      calculateBtn.addEventListener('click', calculatePrice);
+      generateBtn.addEventListener('click', generateMarketingCopy);
+      copyPostsBtn.addEventListener('click', copyGeneratedPosts);
+
+      function getCurrentPriceText() {
+        return resultText.textContent || 'TWD 0.00';
+      }
+
+      function generateMarketingCopy() {
+        const name = productName.value.trim() || '這個商品';
+        const category = productCategory.value;
+        const priceLabel = getCurrentPriceText();
+
+        threadsCopy.textContent = `🔥 ${name} 來了！${category}控必收的限量新選擇，現在下單只要 ${priceLabel}，馬上買！💫 #Sapporo必買 #BuyNow`;
+
+        fbCopy.textContent = `📌 這次從札幌直送的 ${name}，屬於 ${category} 系列的熱門推薦。質感與口感都超越預期，特別適合想要在北海道風情中享受優雅生活的你。現在就把它加入購物車，成為朋友間最懂得挑選的那一位！`;
+
+        adCopy.textContent = `✨ 限量預購｜${name} (${category})
+
+專為札幌市場打造，優雅外觀加上精緻包裝，瞬間升級你的日常。數量有限、售完為止，立刻搶購，別錯過今日最強好物！`;
+        copyStatus.textContent = '';
+      }
+
+      function getGeneratedMarketingText() {
+        return `Threads / IG:\n${threadsCopy.textContent}\n\nFB Group:\n${fbCopy.textContent}\n\nAd Copy:\n${adCopy.textContent}`;
+      }
+
+      async function copyGeneratedPosts() {
+        const content = getGeneratedMarketingText();
+        if (!content.trim()) {
+          copyStatus.textContent = '請先生成貼文內容。';
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(content);
+          copyStatus.textContent = '已複製到剪貼簿！';
+        } catch (error) {
+          copyStatus.textContent = '複製失敗，請手動選取並複製。';
+        }
+      }
+
+      calculatePrice();
+    </script>
+  </body>
+</html>
